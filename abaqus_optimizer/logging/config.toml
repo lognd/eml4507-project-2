@@ -1,0 +1,47 @@
+version = 1
+disable_existing_loggers = false
+
+[formatters.optimizer]
+"()" = "abaqus_optimizer.logging.formatter.OptimizerFormatter"
+datefmt = "%Y-%m-%d %H:%M:%S"
+
+[handlers.stdout]
+class = "logging.StreamHandler"
+formatter = "optimizer"
+stream = "ext://sys.stdout"
+level = "DEBUG"
+
+[handlers.run_file]
+class = "logging.FileHandler"
+formatter = "optimizer"
+level = "INFO"
+filename = "optimizer.log"
+mode = "w"
+encoding = "utf-8"
+
+[handlers.diag_file]
+class = "logging.FileHandler"
+formatter = "optimizer"
+level = "DEBUG"
+filename = "optimizer.diag.log"
+mode = "w"
+encoding = "utf-8"
+
+[loggers."abaqus_optimizer.run"]
+level = "INFO"
+handlers = ["run_file", "stdout"]
+propagate = false
+
+[loggers."abaqus_optimizer.diag"]
+level = "DEBUG"
+handlers = ["diag_file", "stdout"]
+propagate = false
+
+[loggers."abaqus_optimizer.data"]
+level = "INFO"
+handlers = []
+propagate = false
+
+[root]
+level = "WARNING"
+handlers = ["stdout"]

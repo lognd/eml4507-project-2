@@ -1,0 +1,3 @@
+
+class AOException(Exception):
+    pass
